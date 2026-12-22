@@ -6,3 +6,6 @@ language generates C-code which analyses the arguments and creates your
 program's help.
 
 Joran MAILLE <joran@writeme.com>
+
+Documentation is built by default. Configure with `--disable-docs` (or
+`--without-docs`) to skip documentation when TeX tools are not installed.

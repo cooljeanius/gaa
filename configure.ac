@@ -35,10 +35,12 @@ LT_INIT
 
 dnl# Documentation tools.
 AC_ARG_WITH([docs],
-            [AS_HELP_STRING([--with-docs],[build documentation])],
-[build_docs="${withval}"
- AC_SUBST([want_docs])dnl
-])dnl
+            [AS_HELP_STRING([--with-docs],[build documentation (enabled by default)])],
+[build_docs="${withval}"],
+[build_docs=yes])dnl
+AC_ARG_ENABLE([docs],
+              [AS_HELP_STRING([--disable-docs],[do not build documentation])],
+[build_docs="${enableval}"])dnl
 
 AS_IF([test "x${build_docs}" = "xyes"],[
   AC_PATH_PROG([LATEX_BIN],[latex],[latex])dnl

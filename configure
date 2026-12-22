@@ -814,6 +814,7 @@ with_gnu_ld
 with_sysroot
 enable_libtool_lock
 with_docs
+enable_docs
 with_bison_bin
 '
       ac_precious_vars='build_alias
@@ -1491,7 +1492,8 @@ Optional Packages:
   --with-gnu-ld           assume the C compiler uses GNU ld [default=no]
   --with-sysroot[=DIR]    Search for dependent libraries within DIR (or the
                           compiler's sysroot if not specified).
-  --with-docs             build documentation
+  --with-docs             build documentation (enabled by default)
+  --disable-docs          do not build documentation
 
   --with-bison-bin=PATH   specify where to find the bison program
 
@@ -19154,7 +19156,14 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
 if test ${with_docs+y}
 then :
   withval=$with_docs; build_docs="${withval}"
+else $as_nop
+  build_docs=yes
+fi
 
+# Check whether --enable-docs was given.
+if test ${enable_docs+y}
+then :
+  enableval=$enable_docs; build_docs="${enableval}"
 fi
 
 if test "x${build_docs}" = "xyes"
