@@ -24,6 +24,7 @@ jobs:
         name: gzipped_tarfile-${{ matrix.compiler }}
         path: gaa-1.6.6.tar.gz
     strategy:
+      fail-fast: false
       matrix:
         compiler:
         - clang
