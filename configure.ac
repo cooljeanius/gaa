@@ -32,13 +32,6 @@ AC_PROG_AR
 AC_PROG_INSTALL
 AC_PROG_LN_S
 LT_INIT
-if test "x${RANLIB}" = "x"; then
-  test -z "${RANLIB}" || unset RANLIB
-  AC_PROG_RANLIB
-else
-  test -n "${RANLIB}" && export RANLIB
-  AC_SUBST([RANLIB])
-fi
 
 dnl# Documentation tools.
 AC_ARG_WITH([docs],
@@ -73,7 +66,7 @@ fi
 
 dnl# Checks for header files.
 AC_HEADER_STDBOOL
-AC_CHECK_HEADERS([stddef.h stdio.h])dnl
+AC_CHECK_HEADERS([io.h stddef.h])dnl
 
 if test "x${ac_cv_header_unistd_h}" = "x"; then
   test -z "${ac_cv_header_unistd_h}" || unset ac_cv_header_unistd_h
