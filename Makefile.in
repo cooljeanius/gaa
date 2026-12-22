@@ -161,7 +161,6 @@ am__define_uniq_tagged_files = \
   unique=`for i in $$list; do \
     if test -f "$$i"; then echo $$i; else echo $(srcdir)/$$i; fi; \
   done | $(am__uniquify_input)`
-DIST_SUBDIRS = $(SUBDIRS)
 am__DIST_COMMON = $(srcdir)/Makefile.in $(srcdir)/config.h.in \
 	$(top_srcdir)/config/compile $(top_srcdir)/config/config.guess \
 	$(top_srcdir)/config/config.sub $(top_srcdir)/config/depcomp \
@@ -381,7 +380,9 @@ top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 want_docs = @want_docs@
-SUBDIRS = source doc sample
+@BUILD_DOCS_FALSE@SUBDIRS = source sample
+@BUILD_DOCS_TRUE@SUBDIRS = source doc sample
+DIST_SUBDIRS = source doc sample
 EXTRA_DIST = TODO
 ACLOCAL_AMFLAGS = -I m4 --install
 DISTCLEANFILES = *~ autoscan.log .DS_Store

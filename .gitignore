@@ -21,3 +21,4 @@ doc/gaa.ps
 gaa-*.*.*/*
 .env.local
 sample/lib*.a
+lex.yy.c

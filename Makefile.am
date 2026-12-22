@@ -1,4 +1,9 @@
+if BUILD_DOCS
 SUBDIRS = source doc sample
+else
+SUBDIRS = source sample
+endif
+DIST_SUBDIRS = source doc sample
 EXTRA_DIST = TODO
 
 ACLOCAL_AMFLAGS = -I m4 --install
