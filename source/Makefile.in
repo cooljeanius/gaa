@@ -403,7 +403,7 @@ SUBDIRS = skel
 EXTRA_DIST = gaa.gaa gaa.c gaaout.h gaa.h
 gaa_CFLAGS = -DSKEL_DIR=\"$(gaadatadir)\"
 gaa_SOURCES = gaaout.c gaa_parser.y gaa_lex.l
-AM_YFLAGS = -d
+AM_YFLAGS = -d -k
 all: all-recursive
 
 .SUFFIXES:

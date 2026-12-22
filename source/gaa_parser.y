@@ -283,7 +283,7 @@ void read_str(FILE* fd, int offset, char **target, char separator)
         size++;
     }
     while(a != separator);
-    *target = malloc(size+1);
+    *target = (char *)malloc(size+1);
     fseek(fd, offset, SEEK_SET);
     for(i = 0; i < size; i++)
     {
@@ -373,7 +373,7 @@ void copy_str(FILE* fd, int offset, FILE* out, const char* append)
 %token AS "as"
 %token OPTIONAL "optional"
 
-%token_table
+%token-table
 
 %%
 
@@ -399,8 +399,8 @@ arg:
 ;
 arg_list:
         {
-        $$ = (int)malloc(sizeof(int));
-        ((int*)$$)[0] = 0;
+        $$ = (int)(intptr_t)malloc(sizeof(int));
+        ((int*)(intptr_t)$$)[0] = 0;
         }
         | arg_real_list
         {
@@ -411,37 +411,37 @@ arg_real_list:
 	OPTIONAL arg_real_list
 	{
 	        $$ = $2;
-                ((int*)$$)[0]++;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 1] = 0;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 2] = -1;
+                ((int*)(intptr_t)$$)[0]++;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 1] = 0;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 2] = -1;
         }
 	| arg STRING
     {
-        	$$ = (int)malloc((2 * GAAMAX_ARGLIST_COUNT + 1)* sizeof(int));
-                ((int*)$$)[0] = 1;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 1] = $1;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 2] = $2;
+        	$$ = (int)(intptr_t)malloc((2 * GAAMAX_ARGLIST_COUNT + 1)* sizeof(int));
+                ((int*)(intptr_t)$$)[0] = 1;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 1] = $1;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 2] = $2;
         }
         | arg STRING arg_real_list
         {
         	$$ = $3;
-                ((int*)$$)[0]++;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 1] = $1;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 2] = $2;
+                ((int*)(intptr_t)$$)[0]++;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 1] = $1;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 2] = $2;
         }
         | arg
         {
-        	$$ = (int)malloc((2 * GAAMAX_ARGLIST_COUNT + 1)* sizeof(int));
-                ((int*)$$)[0] = 1;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 1] = $1;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 2] = -1;
+        	$$ = (int)(intptr_t)malloc((2 * GAAMAX_ARGLIST_COUNT + 1)* sizeof(int));
+                ((int*)(intptr_t)$$)[0] = 1;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 1] = $1;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 2] = -1;
         }
         | arg arg_real_list
         {
         	$$ = $2;
-                ((int*)$$)[0]++;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 1] = $1;
-                ((int*)$$)[2*(((int*)$$)[0] - 1) + 2] = -1;
+                ((int*)(intptr_t)$$)[0]++;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 1] = $1;
+                ((int*)(intptr_t)$$)[2*(((int*)(intptr_t)$$)[0] - 1) + 2] = -1;
         }
 ;
 many_strings:
@@ -509,7 +509,7 @@ line:
             option_tmp->action = $6;
             option_tmp->line = @1.first_line;
             option_tmp->help = $7;
-            tab = (int*)$5;
+            tab = (int*)(intptr_t)$5;
             option_tmp->nb_arg = tab[0];
             nb_option++;
 
@@ -559,7 +559,7 @@ line:
             option_tmp->action = $8;
             option_tmp->line = @1.first_line;
             option_tmp->help = $9;
-            tab = (int*)$7;
+            tab = (int*)(intptr_t)$7;
             option_tmp->nb_arg = tab[0];
             nb_option++;
 	    fprintf(glb_out, "\t__gaa_helpsingle('%c', \"%s\", ",
@@ -595,7 +595,7 @@ line:
             int i, *tab;
             
             rest_action = $3;
-            tab = (int*)$2;
+            tab = (int*)(intptr_t)$2;
             rest_nb_arg = tab[0];
             
             for(i = 1; i < rest_nb_arg  + 1; i++)
@@ -728,7 +728,11 @@ int i;
  	        && yytname[i][strlen (str) + 1] == '"'
                 && yytname[i][strlen (str) + 2] == 0)
 	   {
+#ifdef YYPRINT
 	       return yytoknum[i];
+#else
+	       return i;
+#endif /* YYPRINT */
 	   }
      }
      return -1;
@@ -751,9 +755,9 @@ int getIdNum(char *name, int line)
     {
         blurp = *pter;
         len = length(name);
-        blurp = malloc(sizeof(idStruct));
+        blurp = (idStruct *)malloc(sizeof(idStruct));
         *pter = blurp;
-        blurp->name = malloc((len + 1)* sizeof(char));
+        blurp->name = (char *)malloc((len + 1)* sizeof(char));
         strcpy(blurp->name, name);
         blurp->next = NULL;
         blurp->line = line;
@@ -1065,7 +1069,7 @@ int main(int argc, char **argv)
     if(info.skel == NULL)
       {
        j = 0;
-       info.skel = malloc(sizeof(char) * (length("gaa.skel") + length(argv[0])));
+       info.skel = (char *)malloc(sizeof(char) * (length("gaa.skel") + length(argv[0])));
        for(i = 0; i < length(argv[0]); i++)
 	  {
 	    if(argv[0][i] == '\\')
@@ -1079,7 +1083,7 @@ int main(int argc, char **argv)
     /* generate file names
      */
     if (st_header==NULL) {
-	st_header= malloc( strlen(st_in)+ strlen(EXT_GAA_H));
+	st_header= (char *)malloc( strlen(st_in)+ strlen(EXT_GAA_H));
         strcpy(st_header, st_in);
 	ptr = strstr( st_header, ".gaa");
 	if (ptr==NULL)
@@ -1088,7 +1092,7 @@ int main(int argc, char **argv)
 		strcpy( ptr, EXT_GAA_H);
     }
     if (st_out==NULL) {
-	st_out= malloc( strlen(st_in)+ strlen(EXT_GAA_C));
+	st_out= (char *)malloc( strlen(st_in)+ strlen(EXT_GAA_C));
         strcpy(st_out, st_in);
 	ptr = strstr( st_out, ".gaa");
 	if (ptr==NULL) 
@@ -1099,30 +1103,30 @@ int main(int argc, char **argv)
 
     if((skel = fopen(info.skel, "r")) == NULL)
     {
-        printf("Couldn't open skeleton file: %s\n", info.skel);
+        printf("Failed to open skeleton file: %s\n", info.skel);
         exit(1);
     }
     if((glb_fd = fopen(st_in, "r")) == NULL)
     {
-        printf("Couldn't open gaa file '%s'.\n", st_in);
+        printf("Failed to open gaa file '%s'.\n", st_in);
         exit(1);
     }
     if((out = fopen(st_out, "w+")) == NULL)
     {
-        printf("Couldn't open output file '%s'.\n", st_out);
+        printf("Failed to open output file '%s'.\n", st_out);
         exit(1);
     }
     if((glb_out = tmpfile()) == NULL)
     {
-        printf("Couldn't open tmp output file.\n");
+        printf("Failed to open tmp output file.\n");
         exit(1);
     }
     glb_skel = skel;
-    tmpStr = malloc((MAXIDSIZE + 1)*sizeof(char));
+    tmpStr = (char *)malloc((MAXIDSIZE + 1)*sizeof(char));
 
     if(( glb_sfd=fopen(st_in, "r")) == NULL)
     {
-        printf("Couldn't open gaa file\n");
+        printf("Failed to open gaa file\n");
         exit(1);
     }
 
@@ -1352,7 +1356,7 @@ int main(int argc, char **argv)
     
     if((header = fopen(st_header, "w")) == NULL)
     {
-        printf("Couldn't open header file '%s'.\n", st_header);
+        printf("Failed to open header file '%s'.\n", st_header);
         exit(1);
     }
 

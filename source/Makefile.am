@@ -4,7 +4,7 @@ bin_PROGRAMS = gaa
 gaa_CFLAGS = -DSKEL_DIR=\"$(gaadatadir)\"
 gaa_SOURCES = gaaout.c gaa_parser.y gaa_lex.l
 
-AM_YFLAGS = -d
+AM_YFLAGS = -d -k
 
 gaaout.c: gaa.gaa
 	gaa gaa.gaa -o gaaout.c -i gaaout.h
