@@ -1038,15 +1038,28 @@ distclean-local:
 	    fi; \
 	  done; \
 	fi; \
-	if test ! -e gaa.html/index.html && test -d ../.git && test -x "`which git`"; then \
-	  echo "gaa.html/index.html might be missing; checking with git..."; \
-	  if test -n "`git status -s gaa.html/index.html 2>/dev/null | grep D`"; then \
-	    echo "gaa.html/index.html appears to have been deleted; attempting to restore it..."; \
-	    git restore gaa.html/index.html; \
-	  elif test -d gaa.html -a -r gaa.html; then \
-	    stat gaa.html && ls gaa.html/*; \
-	  else \
-	    ls; \
+	if test -d ../.git && test -x "`which git`"; then \
+	  if test ! -e gaa.html/index.html; then \
+	    echo "gaa.html/index.html might be missing; checking with git..."; \
+	    if test -n "`git status -s gaa.html/index.html 2>/dev/null | grep D`"; then \
+	      echo "gaa.html/index.html appears to have been deleted; attempting to restore it..."; \
+	      git restore gaa.html/index.html; \
+	    elif test -d gaa.html -a -r gaa.html; then \
+	      stat gaa.html && ls gaa.html/*; \
+	    else \
+	      ls *.html; \
+	    fi; \
+	  fi; \
+	  if test ! -e gaa.dvi; then \
+	    echo "gaa.dvi might be missing; checking with git..."; \
+	    if test -n "`git status -s gaa.dvi 2>/dev/null | grep D`"; then \
+	      echo "gaa.dvi appears to have been deleted; attempting to restore it..."; \
+	      git restore gaa.dvi; \
+	    elif test -d gaa.dvi -a -r gaa.dvi; then \
+	      stat gaa.dvi && ls gaa.dvi/*; \
+	    else \
+	      ls *.dvi; \
+	    fi; \
 	  fi; \
 	fi
 
